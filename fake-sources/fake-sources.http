@@ -1,0 +1,26 @@
+@intakeBaseUrl = http://localhost:7071/api
+@intakeFunctionKey = <replace-with-local-function-key>
+
+### Fake D365 — customer-updated
+POST {{intakeBaseUrl}}/intake
+Content-Type: application/json
+x-functions-key: {{intakeFunctionKey}}
+
+{
+  "eventType": "customer-updated",
+  "source": "d365",
+  "payload": {}
+}
+
+###
+
+### Fake ServiceNow — incident-created
+POST {{intakeBaseUrl}}/intake
+Content-Type: application/json
+x-functions-key: {{intakeFunctionKey}}
+
+{
+  "eventType": "incident-created",
+  "source": "servicenow",
+  "payload": {}
+}
