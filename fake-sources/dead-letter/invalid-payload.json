@@ -1,0 +1,13 @@
+{
+  "messageId": "11111111-1111-1111-1111-111111111111",
+  "eventType": "customer-updated",
+  "version": "1.0",
+  "source": "d365",
+  "occurredAtUtc": "2026-11-29T01:45:00Z",
+  "payload": {
+    "customerId": "",
+    "fullName": "Bad Customer",
+    "phone": null,
+    "email": null
+  }
+}
