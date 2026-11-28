@@ -1,26 +1,46 @@
 @intakeBaseUrl = http://localhost:7071/api
-@intakeFunctionKey = <replace-with-local-function-key>
+@intakeFunctionKey = ""
 
-### Fake D365 — customer-updated
-POST {{intakeBaseUrl}}/intake
+
+### Fake D365 - customer-updated (valid, expect 202)
+POST {{intakeBaseUrl}}/webhooks/d365/customer-updated
 Content-Type: application/json
 x-functions-key: {{intakeFunctionKey}}
-
 {
-  "eventType": "customer-updated",
-  "source": "d365",
-  "payload": {}
+  "customerId": "CUST-1002",
+  "fullName": "Bob Silva",
+  "phone": "+94771234111",
+  "email": "bob@example.com"
 }
 
-###
-
-### Fake ServiceNow — incident-created
-POST {{intakeBaseUrl}}/intake
+### Fake D365 - customer-updated (invalid, expect 400)
+POST {{intakeBaseUrl}}/webhooks/d365/customer-updated
 Content-Type: application/json
 x-functions-key: {{intakeFunctionKey}}
-
 {
-  "eventType": "incident-created",
-  "source": "servicenow",
-  "payload": {}
+  "customerId": "",
+  "fullName": "",
+  "email": "not-an-email"
+}
+
+### Fake ServiceNow - incident-created (valid, expect 202)
+POST {{intakeBaseUrl}}/webhooks/servicenow/incident-created
+Content-Type: application/json
+x-functions-key: {{intakeFunctionKey}}
+{
+  "incidentId": "INC0010002",
+  "shortDescription": "API timing out",
+  "priority": "1",
+  "customerId": "CUST-1002"
+}
+
+### Fake ServiceNow - incident-created (invalid, expect 400)
+POST {{intakeBaseUrl}}/webhooks/servicenow/incident-created
+Content-Type: application/json
+x-functions-key: {{intakeFunctionKey}}
+{
+  "incidentId": "",
+  "shortDescription": "",
+  "priority": "",
+  "customerId": ""
 }

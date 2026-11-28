@@ -527,3 +527,7 @@ CLAUDE.local.md
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# Ignore local Azure Functions and .NET development settings across the entire solution
+**/local.settings.example.json
+**/appsettings.Development.json
