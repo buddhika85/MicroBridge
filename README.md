@@ -51,6 +51,20 @@ In simple words:
 - **Bad messages go to the dead-letter queue straight away.** Retrying bad JSON will never fix it. A service failure is different: the message is abandoned and Service Bus retries it (up to 5 times).
 - **WebSockets over port 443.** Some networks block the normal Service Bus port.
 
+## Retries
+
+There are two kinds of failure, and they are handled differently.
+
+- **Bad message** (broken JSON, missing fields). Retrying will never fix it, so the consumer dead-letters it straight away.
+- **Temporary failure** (for example Cosmos DB cannot write for a moment). The consumer abandons the message. Service Bus puts it back and delivers it again. After the max delivery count (5 on my subscriptions, the Service Bus default is 10) it moves to the dead-letter queue.
+
+Because a message can be delivered more than once, the consumer is idempotent (see "Latest state wins" above).
+
+Not shown in the demo:
+
+- The retry path is configured but I only demoed bad messages going straight to the dead-letter queue.
+- I did not use Polly. Polly would retry inside the code first, in milliseconds with a short backoff, so a quick Cosmos throttle or network blip does not need a full Service Bus redelivery. Service Bus redelivery would stay as the safety net for longer failures. This is a good next improvement.
+
 ## Dashboard
 
 ![MicroBridge dashboard](Docs/images/dashboard.png)
