@@ -10,6 +10,10 @@ var host = new HostBuilder()
     .ConfigureFunctionsWebApplication()
     .ConfigureServices(services =>
     {
+        // Send worker logs, requests and dependencies to Application Insights.
+        services.AddApplicationInsightsTelemetryWorkerService();
+        services.ConfigureFunctionsApplicationInsights();
+
         // Local: set UseAzureCliCredential=true in local.settings.json to use your az login directly.
         // Azure: the setting is absent, so DefaultAzureCredential picks up the managed identity.
         services.AddSingleton(_ =>
